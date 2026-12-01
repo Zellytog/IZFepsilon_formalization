@@ -3,15 +3,25 @@
     - Definition 31: pre-assemblies (X, E) with E : X → Φ, and assemblies
       (each E(x) realized); morphisms are the functions tracked by an
       evidence: ⋂_x E(x) ⊃ E(f x) is realized, which we write in the
-      equivalent form ∃e. ∀x. e ⊩ E(x) ⩽ E(f x).
+      equivalent form ∃e. ∀x. e ⊩ E(x) ⩽ E(f x). Two morphisms f, g are
+      identified when ⋂_x E(x) ⊃ [f x = g x] is realized (they agree on
+      the elements that exist), as morphisms of Sεt are identified up to
+      uniform equivalence.
     - The preAsm[E]-tripos: T(X, E) ≜ {x ↦ φ(x) ∧ E(x)}, that is Φ^X
       preordered by φ ⊑ ψ ≜ ∃e. ∀x. e ⊩ E(x) ∧ φ(x) ⩽ ψ(x). It is a tripos
       in the sense of Definition 29 (Pitts).
-    - Definition 32: ε-pre-assemblies X ∈ V(E), and ε-assemblies (in
-      V(E)⁺). Between ε-pre-assemblies, the morphisms of Sεt are exactly
-      those of Set[E]: the full subcategory of Sεt on ε-pre-assemblies
+    - The sets X ∈ V(E) for which ⋂_{x, x'} ⟦x ε X⟧ ∧ ⟦x' ε X⟧ ∧ ⟦x ≃ x'⟧
+      ⊃ ⟦x = x'⟧ is realized ([epasm]; "standard" intensional sets, the
+      ε-pre-assemblies of an earlier version of the paper), and their
+      versions in V(E)⁺. Between such sets, the morphisms of Sεt are
+      exactly those of Set[E]: the full subcategory of Sεt on these sets
       embeds fully and faithfully into Set[E] (Section 5.3), by the
-      identity on objects and relations. *)
+      identity on objects and relations. The condition has to be internal
+      (a realizer), since the compatibility of Set[E] asks for a uniform
+      evidence.
+
+    The category preAsm^ε[E] of the paper, inside Sεt, and the functor
+    ∇ : preAsm[E] → preAsm^ε[E] are in PreAsmEps.v. *)
 
 From Stdlib Require Import List Setoid Morphisms.
 Import ListNotations.
@@ -47,10 +57,23 @@ Record ahom (X Y : pasm) := { af :> car X -> car Y; af_tracked : tracked X Y af 
 
 Arguments af {X Y} _ _.
 
-Definition aheq {X Y} (f g : ahom X Y) : Prop := forall x, f x = g x.
+(** f and g agree on the existing elements: ⋂_x E(x) ⊃ [f x = g x]. *)
+Definition aheq {X Y} (f g : ahom X Y) : Prop := exists e, forall x, ex X x —[e]→ fbr (f x = g x).
+
+Lemma aheq_of_eq {X Y} (f g : ahom X Y) : (forall x, f x = g x) -> aheq f g.
+Proof. intros H. eexists. intros x. apply (n_exI (fun _ : f x = g x => ftop) (H x)), f_top. Qed.
 
 Lemma aheq_equiv X Y : Equivalence (@aheq X Y).
-Proof. split; [intros f x; reflexivity|intros f g H x; symmetry; apply H|intros f g h H1 H2 x; etransitivity; [apply H1|apply H2]]. Qed.
+Proof.
+  split.
+  - intros f. apply aheq_of_eq. reflexivity.
+  - intros f g [e H]. eexists. intros x. apply (n_exE (fun _ : f x = g x => ftop)); [apply H|]. intros p.
+    apply (n_exI (fun _ : g x = f x => ftop) (eq_sym p)), f_top.
+  - intros f g h [e1 H1] [e2 H2]. eexists. intros x.
+    apply (n_exE (fun _ : f x = g x => ftop)); [apply H1|]. intros p.
+    apply (n_exE (fun _ : g x = h x => ftop)); [apply n_wk, H2|]. intros q.
+    apply (n_exI (fun _ : f x = h x => ftop) (eq_trans p q)), f_top.
+Qed.
 
 Definition aid (X : pasm) : ahom X X.
 Proof. refine (Build_ahom X X (fun x => x) _). exists e_id. intros; apply f_id. Defined.
@@ -66,10 +89,13 @@ Definition preAsm : category.
 Proof.
   refine {| ob := pasm; hom := ahom; heq := @aheq; heq_equiv := aheq_equiv;
             cid := aid; ccomp := @acomp |}.
-  - intros X Y Z g g' f f' Hg Hf x. cbn. rewrite Hf. apply Hg.
-  - intros X Y f x. reflexivity.
-  - intros X Y f x. reflexivity.
-  - intros X Y Z W f g h x. reflexivity.
+  - intros X Y Z g g' f f' [eg Hg] [ef Hf]. destruct (af_tracked _ _ f) as [et Ht]. eexists. intros x. cbn.
+    apply (n_exE (fun _ : f x = f' x => ftop)); [apply Hf|]. intros p.
+    apply (n_exE (fun _ : g (f x) = g' (f x) => ftop)); [apply n_wk; eapply f_comp; [apply Ht|apply Hg]|]. intros q.
+    apply (n_exI (fun _ : g (f x) = g' (f' x) => ftop) (eq_trans q (f_equal g' p))), f_top.
+  - intros X Y f. apply aheq_of_eq. reflexivity.
+  - intros X Y f. apply aheq_of_eq. reflexivity.
+  - intros X Y Z W f g h. apply aheq_of_eq. reflexivity.
 Defined.
 
 Definition realized_ex (X : pasm) : Prop := forall x, exists e, ftop —[e]→ ex X x.
@@ -98,10 +124,14 @@ Defined.
 Definition preAsm_cart : cartesian preAsm.
 Proof.
   refine (Build_cartesian preAsm aone abang _ aprod apr1 apr2 apair _ _ _).
-  - intros X f x. cbn. destruct (f x). reflexivity.
-  - intros A X Y f g a. reflexivity.
-  - intros A X Y f g a. reflexivity.
-  - intros A X Y f g h H1 H2 a. cbn in *. rewrite <- H1, <- H2. cbn. destruct (h a); reflexivity.
+  - intros X f. apply aheq_of_eq. intros x. cbn. destruct (f x). reflexivity.
+  - intros A X Y f g. apply aheq_of_eq. reflexivity.
+  - intros A X Y f g. apply aheq_of_eq. reflexivity.
+  - intros A X Y f g h [e1 H1] [e2 H2]. eexists. intros a. cbn in *.
+    apply (n_exE (fun _ : fst (h a) = f a => ftop)); [apply H1|]. intros p.
+    apply (n_exE (fun _ : snd (h a) = g a => ftop)); [apply n_wk, H2|]. intros q.
+    apply (n_exI (fun _ : h a = (f a, g a) => ftop)), f_top.
+    rewrite <- p, <- q. destruct (h a); reflexivity.
 Defined.
 
 (** ** The preAsm[E]-tripos *)
@@ -204,7 +234,11 @@ Theorem preAsm_tripos : tripos preAsm preAsm_cart.
 Proof.
   refine (Build_tripos preAsm preAsm_cart afib (@areidx) areidx_mono _ _ _ _ _ _ _ _
             aeqd aeqd_adj aex aall aex_adj aall_adj _ _ apow amem _); intros; try apply hiso_refl.
-  - split; exists e_snd; intros a; unfold areidx; cbn in H; rewrite (H a); apply f_snd.
+  - destruct H as [e H]. split; eexists; intros a; unfold areidx.
+    + apply (n_exE (fun _ : f a = g a => ftop)); [eapply f_comp; [apply f_fst|apply H]|]. intros E.
+      rewrite <- E. apply n_wk, f_snd.
+    + apply (n_exE (fun _ : f a = g a => ftop)); [eapply f_comp; [apply f_fst|apply H]|]. intros E.
+      rewrite E. apply n_wk, f_snd.
   - unshelve eexists (Build_ahom Y (apow X) (fun y x => φ (x, y)) _); [exists e_top; intros; apply f_top|].
     split; exists e_snd; intros [a b]; apply f_snd.
 Defined.
