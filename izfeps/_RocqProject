@@ -27,6 +27,7 @@ theories/Sec5_IntensionalSets/Cartesian.v
 theories/Sec5_IntensionalSets/Tripos.v
 theories/Sec5_IntensionalSets/Nabla.v
 theories/Sec5_IntensionalSets/Topos.v
+theories/Sec5_IntensionalSets/EssSurj.v
 theories/Sec5_IntensionalSets/Asm.v
 theories/Sec5_IntensionalSets/PreAsmEps.v
 theories/Examples/PCA.v
