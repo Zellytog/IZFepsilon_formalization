@@ -79,7 +79,7 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | Section 5.4: the preAsm[E]-tripos | `Sec5_IntensionalSets/Asm.v` | `preAsm_cart`, `afib`, `preAsm_tripos` |
 | Section 5.4: preAsm^ε[E] inside Sεt | `Sec5_IntensionalSets/PreAsmEps.v` | `pehom` (tracked functions on dom(X)), `peeq`, `PreAsmEps`; graph functor to Sεt: `graphF`, `graphF_faithful` |
 | Section 5.4: ∇ : preAsm[E] → preAsm^ε[E], (X, E) ↦ {(E(x), x̌)} | `Sec5_IntensionalSets/PreAsmEps.v` | on small pre-assemblies (`preAsmS`, `incS`): `NablaE`, `NablaE_full`, `NablaE_faithful`, `NablaE_esurj` (an equivalence of categories) |
-| Sets where ≃ implies = ("standard" intensional sets) | `Sec5_IntensionalSets/Asm.v` | `epasm`, `vplus` (V(E)⁺), `easm`, `epasm_pasm`; Sεt = Set[E] between such sets: `epasm_embed`, `epasm_full`, `epasm_faithful` |
+| Extensionally separated sets (≃ implies =, internally) | `Sec5_IntensionalSets/Asm.v` | `extsep`, `vplus` (V(E)⁺), `extsep_plus`, `extsep_pasm`; Sεt = Set[E] between such sets: `extsep_embed`, `extsep_full`, `extsep_faithful` |
 | Frames from PCAs (Ex. 22, PCA case) | `Examples/PCA.v` | `pca`, `pca_frame`, Turing combinator `pca_fix`, `pca_fixpoint`, `pca_consistent` |
 | A PCA on ℕ | `Examples/PCA.v`, `NatModel.v` | `natPCA` (coded S, K, application by an interpreter), `nat_frame`, `nat_fixpoint`, `nat_consistent`; V(E) ⊩ IZFε: `nat_IZFe_realized` |
 | MCAs with a modality → evidenced frame (CGKM, Def. 3–5, 13, Th. 16) | `MCA/MCAFrame.v` | `mca` (monad, application, λ codes, modality ♢ with After-Return, After-Bind, monotonicity), `mca_frame`; consistency under progress: `mca_consistent` |
@@ -181,8 +181,8 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
     named hypothesis, a choice of representatives for tree equality among
     the branches of each X (true in ZFC), and the cardinal argument of
     the paper: X ≅ ∇(dom(X), x ↦ ⟦x ε X⟧ ∧ [x is the representative]).
-  - Between sets where ≃ implies = (internally), the morphisms of Sεt and
-    those of Set[E] coincide (full and faithful functor, identity on
+  - Between extensionally separated sets (≃ implies =, internally), the
+    morphisms of Sεt and those of Set[E] coincide (full and faithful functor, identity on
     objects and relations).
 - **Theorem 8.** Stated with graphs: g ⊆ (ω × X) × X with
   ∀n ε ω ∀x ε X ∃!y. y ε X ∧ ⟨⟨n, x⟩, y⟩ ε g, and f ⊆ ω × X with

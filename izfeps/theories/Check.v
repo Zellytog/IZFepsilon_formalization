@@ -32,9 +32,9 @@ Print Assumptions embed_full.
 Print Assumptions embed_faithful.
 Print Assumptions preAsm_tripos.
 Print Assumptions Asm.
-Print Assumptions epasm_full.
-Print Assumptions epasm_faithful.
-Print Assumptions epasm_pasm_realized.
+Print Assumptions extsep_full.
+Print Assumptions extsep_faithful.
+Print Assumptions extsep_pasm_realized.
 Print Assumptions PreAsmEps.
 Print Assumptions graphF_faithful.
 Print Assumptions NablaE_full.

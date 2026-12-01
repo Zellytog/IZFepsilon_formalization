@@ -11,8 +11,8 @@
       preordered by φ ⊑ ψ ≜ ∃e. ∀x. e ⊩ E(x) ∧ φ(x) ⩽ ψ(x). It is a tripos
       in the sense of Definition 29 (Pitts).
     - The sets X ∈ V(E) for which ⋂_{x, x'} ⟦x ε X⟧ ∧ ⟦x' ε X⟧ ∧ ⟦x ≃ x'⟧
-      ⊃ ⟦x = x'⟧ is realized ([epasm]; "standard" intensional sets, the
-      ε-pre-assemblies of an earlier version of the paper), and their
+      ⊃ ⟦x = x'⟧ is realized: the extensionally separated sets ([extsep];
+      the ε-pre-assemblies of an earlier version of the paper), and their
       versions in V(E)⁺. Between such sets, the morphisms of Sεt are
       exactly those of Set[E]: the full subcategory of Sεt on these sets
       embeds fully and faithfully into Set[E] (Section 5.3), by the
@@ -245,7 +245,7 @@ Defined.
 
 End PreAsm.
 
-(** ** ε-pre-assemblies and ε-assemblies (Definition 32) *)
+(** ** Extensionally separated sets *)
 
 Section EpsAsm.
 
@@ -268,19 +268,19 @@ Local Abbreviation eqvX := (eqvX F).
 Local Abbreviation ehom := (ehom F).
 Local Abbreviation SetE := (SetE F Φ0 enc dec dec_enc coll coll_proper coll_spec yfix yfix_spec).
 
-(** X is an ε-pre-assembly if ⋂_{x, x'} ⟦x ε X⟧ ∧ ⟦x' ε X⟧ ∧ ⟦x ≃ x'⟧ ⊃ ⟦x = x'⟧ is realized. *)
-Definition epasm (X : V) : Prop := exists e, forall x x' : V, eqvX X x x' —[e]→ veq x x'.
+(** X is extensionally separated if ⋂_{x, x'} ⟦x ε X⟧ ∧ ⟦x' ε X⟧ ∧ ⟦x ≃ x'⟧ ⊃ ⟦x = x'⟧ is realized. *)
+Definition extsep (X : V) : Prop := exists e, forall x x' : V, eqvX X x x' —[e]→ veq x x'.
 
 (** V(E)⁺: the labels are realized, hereditarily. *)
 Inductive vplus : V -> Prop :=
   vplus_intro (x : V) : (forall t, exists e, ftop —[e]→ lbl x t) -> (forall t, vplus (sub x t)) -> vplus x.
 
-Definition easm (X : V) : Prop := epasm X /\ vplus X.
+Definition extsep_plus (X : V) : Prop := extsep X /\ vplus X.
 
 (** The associated pre-assembly: E(x) ≜ ⟦x ε X⟧ on dom(X). *)
-Definition epasm_pasm (X : V) : pasm F := {| car := idx X; ex := fun t => eps (sub X t) X |}.
+Definition extsep_pasm (X : V) : pasm F := {| car := idx X; ex := fun t => eps (sub X t) X |}.
 
-Lemma epasm_pasm_realized X : vplus X -> realized_ex F (epasm_pasm X).
+Lemma extsep_pasm_realized X : vplus X -> realized_ex F (extsep_pasm X).
 Proof. intros [x H _] t. destruct (H t) as [e He]. exists (e_comp e e_exI). eapply f_comp; [exact He|apply eps_br]. Qed.
 
 (** ⟦x = y⟧ implies ⟦x ≃ y⟧. *)
@@ -291,8 +291,8 @@ Proof.
   apply (n_tr F (fun z => veqv x z) (fun z z' E => veqv_proper F _ _ _ _ (teq_refl F x) E) x y); [apply f_id|apply Hr].
 Qed.
 
-(** Between ε-pre-assemblies, a morphism of Sεt is a morphism of Set[E]… *)
-Definition to_E {X Y} (HX : epasm X) (HY : epasm Y) (f : shom F X Y) : ehom X Y.
+(** Between extensionally separated sets, a morphism of Sεt is a morphism of Set[E]… *)
+Definition to_E {X Y} (HX : extsep X) (HY : extsep Y) (f : shom F X Y) : ehom X Y.
 Proof.
   refine (Build_ehom F X Y (@hr F X Y f) (@hr_proper F X Y f) _ _ _ _).
   - destruct (h_strict F X Y f) as [s Hs]. exists s. intros x y. apply (Hs (x, y)).
@@ -308,7 +308,7 @@ Proof.
 Defined.
 
 (** … and conversely. *)
-Definition to_S {X Y} (HY : epasm Y) (f : ehom X Y) : shom F X Y.
+Definition to_S {X Y} (HY : extsep Y) (f : ehom X Y) : shom F X Y.
 Proof.
   refine (Build_shom F X Y (@er F X Y f) (er_proper F _ _ f) _ (e_total F _ _ f) _).
   - destruct (e_strict F _ _ f) as [s Hs]. exists s. intros [x y]. apply Hs.
@@ -319,11 +319,11 @@ Proof.
     + eapply n_snd, f_comp; [eapply n_snd, f_id|apply Hs].
 Defined.
 
-Definition EpsPreAsm : category := fullsub (Seps F) epasm.
+Definition ExtSep : category := fullsub (Seps F) extsep.
 
-Definition epasm_embed : functor EpsPreAsm SetE.
+Definition extsep_embed : functor ExtSep SetE.
 Proof.
-  refine (Build_functor EpsPreAsm SetE (fun X => proj1_sig X)
+  refine (Build_functor ExtSep SetE (fun X => proj1_sig X)
             (fun X Y f => to_E (proj2_sig X) (proj2_sig Y) f) _ _ _).
   - intros X Y f g [H1 H2]. split.
     + destruct H1 as [e H]. exists e. intros x y. apply (H (x, y)).
@@ -338,12 +338,12 @@ Proof.
   - intros X Y Z f g. split; exists e_id; intros; apply f_id.
 Defined.
 
-Theorem epasm_full : full epasm_embed.
+Theorem extsep_full : full extsep_embed.
 Proof.
   intros [X HX] [Y HY] g. exists (to_S HY g). split; exists e_id; intros; apply f_id.
 Qed.
 
-Theorem epasm_faithful : faithful epasm_embed.
+Theorem extsep_faithful : faithful extsep_embed.
 Proof.
   intros X Y f g [[e1 H1] [e2 H2]]. split; [exists e1|exists e2]; intros [x y]; [apply H1|apply H2].
 Qed.
