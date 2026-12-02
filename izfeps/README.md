@@ -75,7 +75,9 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | ∇ : Set → Sεt, fibre over ∇X | `Sec5_IntensionalSets/Nabla.v` | `snab`, `nab_id`, `nab_comp`, `toS_mono`, `fromS_mono`, `to_from`, `from_to`, instance `nat_coded` |
 | Section 5.3: Sεt[T] (objects (X, ≈), functional relations) | `Sec5_IntensionalSets/Topos.v` | `per`, `tob`, `thom`, `SepsT` (category) |
 | Section 5.3: Set[E], and Set[E] → Sεt[T] full subcategory | `Sec5_IntensionalSets/Topos.v` | `ehom`, `SetE`, `eqvX`/`perX` (x ≈X x'), `embed`, `embed_full`, `embed_faithful` |
-| Section 5.3: Set[E] → Sεt[T] essentially surjective (hence an equivalence), when names are extensionally separated | `Sec5_IntensionalSets/EssSurj.v` | `embed_esurj`; construction: classes `cl`, `Y`, isomorphism `Rto`, `Rback`, `iso_A`, `iso_B` |
+| Section 5.3: objects (X, ≈) with X extensionally separated are in the essential image of Set[E] → Sεt[T] | `Sec5_IntensionalSets/EssSurj.v` | `esurj_extsep`; quotient X/≈: classes `cl`, `Y`, isomorphism `Rto`, `Rback`, `iso_A`, `iso_B` |
+| Section 5.3: with injective names, (X, ≈) ≅ a copy (Ň, ≈') on the names, extensionally separated if the names are | `Sec5_IntensionalSets/EssSurj.v` | `NA`, `Nto`, `Nback`, `names_iso`, `N_extsep` |
+| Section 5.3: Set[E] → Sεt[T] essentially surjective (hence an equivalence) when names are extensionally separated | `Sec5_IntensionalSets/EssSurj.v` | `embed_esurj` |
 | Def. 31 (assemblies, pre-assemblies) | `Sec5_IntensionalSets/Asm.v` | `pasm`, `ahom`, `aheq` (morphisms identified when ⋂ₓ E(x) ⊃ [f x = g x] is realized), `preAsm`, `Asm` |
 | Section 5.4: the preAsm[E]-tripos | `Sec5_IntensionalSets/Asm.v` | `preAsm_cart`, `afib`, `preAsm_tripos` |
 | Section 5.4: preAsm^ε[E] inside Sεt | `Sec5_IntensionalSets/PreAsmEps.v` | `pehom` (tracked functions on dom(X)), `peeq`, `PreAsmEps`; graph functor to Sεt: `graphF`, `graphF_faithful` |
@@ -162,13 +164,16 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
   subcategory. Lemma 10 (≃ is reflexive, symmetric, transitive) is
   transported into V(E) by soundness: Set[E] therefore depends on the
   hypotheses of the model (collection, fixed point).
-- **Section 5.3, essential surjectivity.** An object (X, ≈) of Sεt[T] is
-  isomorphic to the image of Y ≜ {(x ≈ x, c_x) | x ∈ dom(X)}, where
-  c_x ≜ {(x ≈ z, ž) | z ∈ dom(X)} is the "class" of x, through
-  R(x, y) ≜ (x ≈ x) ∧ ⟦y ε Y⟧ ∧ ⟦y ≃ c_x⟧. From x ≈ x' one gets
-  ⟦c_x ≃ c_x'⟧ with no hypothesis; the converse (⟦c_x ≃ c_x'⟧ and x ≈ x
-  give x' ≈ x) needs names ž that are injective and extensionally
-  separated, a named hypothesis (`nm`, `nm_inj`, `nm_sep`).
+- **Section 5.3, essential surjectivity**, in two steps.
+  1. If X is extensionally separated, every (X, ≈) is isomorphic to the
+     image of the quotient X/≈ ≜ {(x ≈ x, c_x)}, c_x ≜ {(x ≈ z, z)},
+     through R(x, y) ≜ (x ≈ x) ∧ ⟦y ε X/≈⟧ ∧ ⟦y ≃ c_x⟧. From x ≈ x' one
+     gets ⟦c_x ≃ c_x'⟧ with no hypothesis; the converse needs X separated
+     (from ⟦z ≃ w⟧, get ⟦z = w⟧ and transport ≈).
+  2. With injective names ž (`nm`, `nm_inj`), (X, ≈) ≅ (Ň, ≈') with
+     Ň ≜ {(⊤, ž)} and ž ≈' w̌ ≜ z ≈ w, using only Leibniz equality; Ň is
+     extensionally separated when the names are (`nm_sep`).
+  The two isomorphisms compose (`iso_trans`).
 - **Section 5.4.** Tracking of a function of assemblies, "⋂ₓ E(x) ⊃
   E(f x) is realized", is written ∃e. ∀x. e ⊩ E(x) ⩽ E(f x)
   (equivalent). Morphisms of preAsm[E] are identified when

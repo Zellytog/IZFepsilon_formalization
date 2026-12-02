@@ -30,6 +30,9 @@ Print Assumptions SepsT.
 Print Assumptions SetE.
 Print Assumptions embed_full.
 Print Assumptions embed_faithful.
+Print Assumptions esurj_extsep.
+Print Assumptions names_iso.
+Print Assumptions N_extsep.
 Print Assumptions embed_esurj.
 Print Assumptions preAsm_tripos.
 Print Assumptions Asm.
