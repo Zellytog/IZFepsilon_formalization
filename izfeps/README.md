@@ -75,14 +75,14 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | ∇ : Set → Sεt, fibre over ∇X | `Sec5_IntensionalSets/Nabla.v` | `snab`, `nab_id`, `nab_comp`, `toS_mono`, `fromS_mono`, `to_from`, `from_to`, instance `nat_coded` |
 | Section 5.3: Sεt[T] (objects (X, ≈), functional relations) | `Sec5_IntensionalSets/Topos.v` | `per`, `tob`, `thom`, `SepsT` (category) |
 | Section 5.3: Set[E], and Set[E] → Sεt[T] full subcategory | `Sec5_IntensionalSets/Topos.v` | `ehom`, `SetE`, `eqvX`/`perX` (x ≈X x'), `embed`, `embed_full`, `embed_faithful` |
-| Section 5.3: objects (X, ≈) with X extensionally separated are in the essential image of Set[E] → Sεt[T] | `Sec5_IntensionalSets/EssSurj.v` | `esurj_extsep`; quotient X/≈: classes `cl`, `Y`, isomorphism `Rto`, `Rback`, `iso_A`, `iso_B` |
-| Section 5.3: with injective names, (X, ≈) ≅ a copy (Ň, ≈') on the names, extensionally separated if the names are | `Sec5_IntensionalSets/EssSurj.v` | `NA`, `Nto`, `Nback`, `names_iso`, `N_extsep` |
-| Section 5.3: Set[E] → Sεt[T] essentially surjective (hence an equivalence) when names are extensionally separated | `Sec5_IntensionalSets/EssSurj.v` | `embed_esurj` |
-| Def. 31 (assemblies, pre-assemblies) | `Sec5_IntensionalSets/Asm.v` | `pasm`, `ahom`, `aheq` (morphisms identified when ⋂ₓ E(x) ⊃ [f x = g x] is realized), `preAsm`, `Asm` |
+| Def. 31 (extensionally separated sets, ExtSep(E)), and ExtSep(E) → Set[E] fully faithful; Remark 36 (in V(E)⁺) | `Sec5_IntensionalSets/Asm.v` | `extsep`, `vplus` (V(E)⁺), `extsep_plus`, `extsep_pasm`; Sεt = Set[E] between such sets: `extsep_embed`, `extsep_full`, `extsep_faithful` |
+| Lemma 32: objects (X, ≈) with X extensionally separated are in the essential image of Set[E] → Sεt[T] | `Sec5_IntensionalSets/EssSurj.v` | `esurj_extsep`; quotient X/≈: classes `cl`, `Y`, isomorphism `Rto`, `Rback`, `iso_A`, `iso_B` |
+| Theorem 33 (proof): with injective names, (X, ≈) ≅ a copy (Ň_X, ≈_N) on the names, extensionally separated if the names are | `Sec5_IntensionalSets/EssSurj.v` | `NA`, `Nto`, `Nback`, `names_iso`, `N_extsep` |
+| Theorem 33: Set[E] ⊆ Sεt[T] is an equivalence when names are extensionally separated | `Sec5_IntensionalSets/EssSurj.v` | `embed_esurj` (with `embed_full`, `embed_faithful`) |
+| Def. 34 (pre-assemblies; assemblies) | `Sec5_IntensionalSets/Asm.v` | `pasm`, `ahom`, `aheq` (morphisms identified when ⋂ₓ E(x) ⊃ [f x = g x] is realized), `preAsm`, `Asm` |
 | Section 5.4: the preAsm[E]-tripos | `Sec5_IntensionalSets/Asm.v` | `preAsm_cart`, `afib`, `preAsm_tripos` |
-| Section 5.4: preAsm^ε[E] inside Sεt | `Sec5_IntensionalSets/PreAsmEps.v` | `pehom` (tracked functions on dom(X)), `peeq`, `PreAsmEps`; graph functor to Sεt: `graphF`, `graphF_faithful` |
-| Section 5.4: ∇ : preAsm[E] → preAsm^ε[E], (X, E) ↦ {(E(x), x̌)} | `Sec5_IntensionalSets/PreAsmEps.v` | on small pre-assemblies (`preAsmS`, `incS`): `NablaE`, `NablaE_full`, `NablaE_faithful`, `NablaE_esurj` (an equivalence of categories) |
-| Extensionally separated sets (≃ implies =, internally) | `Sec5_IntensionalSets/Asm.v` | `extsep`, `vplus` (V(E)⁺), `extsep_plus`, `extsep_pasm`; Sεt = Set[E] between such sets: `extsep_embed`, `extsep_full`, `extsep_faithful` |
+| Def. 35: preAsm^ε[E] inside Sεt | `Sec5_IntensionalSets/PreAsmEps.v` | `pehom` (tracked functions on dom(X)), `peeq`, `PreAsmEps`; graph functor to Sεt: `graphF`, `graphF_faithful` |
+| Def. 35: preAsm[E] ≃ preAsm^ε[E], (X, E) ↦ {(E(x), x̌)} | `Sec5_IntensionalSets/PreAsmEps.v` | on small pre-assemblies (`preAsmS`, `incS`): `NablaE`, `NablaE_full`, `NablaE_faithful`, `NablaE_esurj` |
 | Frames from PCAs (Ex. 22, PCA case) | `Examples/PCA.v` | `pca`, `pca_frame`, Turing combinator `pca_fix`, `pca_fixpoint`, `pca_consistent` |
 | A PCA on ℕ | `Examples/PCA.v`, `NatModel.v` | `natPCA` (coded S, K, application by an interpreter), `nat_frame`, `nat_fixpoint`, `nat_consistent`; V(E) ⊩ IZFε: `nat_IZFe_realized` |
 | MCAs with a modality → evidenced frame (CGKM, Def. 3–5, 13, Th. 16) | `MCA/MCAFrame.v` | `mca` (monad, application, λ codes, modality ♢ with After-Return, After-Bind, monotonicity), `mca_frame`; consistency under progress: `mca_consistent` |
