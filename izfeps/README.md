@@ -75,9 +75,14 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | ∇ : Set → Sεt, fibre over ∇X | `Sec5_IntensionalSets/Nabla.v` | `snab`, `nab_id`, `nab_comp`, `toS_mono`, `fromS_mono`, `to_from`, `from_to`, instance `nat_coded` |
 | Section 5.3: Sεt[T] (objects (X, ≈), functional relations) | `Sec5_IntensionalSets/Topos.v` | `per`, `tob`, `thom`, `SepsT` (category) |
 | Section 5.3: Set[E], and Set[E] → Sεt[T] full subcategory | `Sec5_IntensionalSets/Topos.v` | `ehom`, `SetE`, `eqvX`/`perX` (x ≈X x'), `embed`, `embed_full`, `embed_faithful` |
-| Def. 31 (assemblies, pre-assemblies) | `Sec5_IntensionalSets/Asm.v` | `pasm`, `ahom`, `preAsm`, `Asm` |
+| Def. 31 (extensionally separated sets, ExtSep(E)), and ExtSep(E) → Set[E] fully faithful; Remark 36 (in V(E)⁺) | `Sec5_IntensionalSets/Asm.v` | `extsep`, `vplus` (V(E)⁺), `extsep_plus`, `extsep_pasm`; Sεt = Set[E] between such sets: `extsep_embed`, `extsep_full`, `extsep_faithful` |
+| Lemma 32: objects (X, ≈) with X extensionally separated are in the essential image of Set[E] → Sεt[T] | `Sec5_IntensionalSets/EssSurj.v` | `esurj_extsep`; quotient X/≈: classes `cl`, `Y`, isomorphism `Rto`, `Rback`, `iso_A`, `iso_B` |
+| Theorem 33 (proof): with injective names, (X, ≈) ≅ a copy (Ň_X, ≈_N) on the names, extensionally separated if the names are | `Sec5_IntensionalSets/EssSurj.v` | `NA`, `Nto`, `Nback`, `names_iso`, `N_extsep` |
+| Theorem 33: Set[E] ⊆ Sεt[T] is an equivalence when names are extensionally separated | `Sec5_IntensionalSets/EssSurj.v` | `embed_esurj` (with `embed_full`, `embed_faithful`) |
+| Def. 34 (pre-assemblies; assemblies) | `Sec5_IntensionalSets/Asm.v` | `pasm`, `ahom`, `aheq` (morphisms identified when ⋂ₓ E(x) ⊃ [f x = g x] is realized), `preAsm`, `Asm` |
 | Section 5.4: the preAsm[E]-tripos | `Sec5_IntensionalSets/Asm.v` | `preAsm_cart`, `afib`, `preAsm_tripos` |
-| Def. 32 (ε-pre-assemblies, ε-assemblies) | `Sec5_IntensionalSets/Asm.v` | `epasm`, `vplus` (V(E)⁺), `easm`, `epasm_pasm`; Sεt = Set[E] between ε-pre-assemblies: `epasm_embed`, `epasm_full`, `epasm_faithful` |
+| Def. 35: preAsm^ε[E] inside Sεt | `Sec5_IntensionalSets/PreAsmEps.v` | `pehom` (tracked functions on dom(X)), `peeq`, `PreAsmEps`; graph functor to Sεt: `graphF`, `graphF_faithful` |
+| Def. 35: preAsm[E] ≃ preAsm^ε[E], (X, E) ↦ {(E(x), x̌)} | `Sec5_IntensionalSets/PreAsmEps.v` | on small pre-assemblies (`preAsmS`, `incS`): `NablaE`, `NablaE_full`, `NablaE_faithful`, `NablaE_esurj` |
 | Frames from PCAs (Ex. 22, PCA case) | `Examples/PCA.v` | `pca`, `pca_frame`, Turing combinator `pca_fix`, `pca_fixpoint`, `pca_consistent` |
 | A PCA on ℕ | `Examples/PCA.v`, `NatModel.v` | `natPCA` (coded S, K, application by an interpreter), `nat_frame`, `nat_fixpoint`, `nat_consistent`; V(E) ⊩ IZFε: `nat_IZFe_realized` |
 | MCAs with a modality → evidenced frame (CGKM, Def. 3–5, 13, Th. 16) | `MCA/MCAFrame.v` | `mca` (monad, application, λ codes, modality ♢ with After-Return, After-Bind, monotonicity), `mca_frame`; consistency under progress: `mca_consistent` |
@@ -159,13 +164,39 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
   subcategory. Lemma 10 (≃ is reflexive, symmetric, transitive) is
   transported into V(E) by soundness: Set[E] therefore depends on the
   hypotheses of the model (collection, fixed point).
+- **Section 5.3, essential surjectivity**, in two steps.
+  1. If X is extensionally separated, every (X, ≈) is isomorphic to the
+     image of the quotient X/≈ ≜ {(x ≈ x, c_x)}, c_x ≜ {(x ≈ z, z)},
+     through R(x, y) ≜ (x ≈ x) ∧ ⟦y ε X/≈⟧ ∧ ⟦y ≃ c_x⟧. From x ≈ x' one
+     gets ⟦c_x ≃ c_x'⟧ with no hypothesis; the converse needs X separated
+     (from ⟦z ≃ w⟧, get ⟦z = w⟧ and transport ≈).
+  2. With injective names ž (`nm`, `nm_inj`), (X, ≈) ≅ (Ň, ≈') with
+     Ň ≜ {(⊤, ž)} and ž ≈' w̌ ≜ z ≈ w, using only Leibniz equality; Ň is
+     extensionally separated when the names are (`nm_sep`).
+  The two isomorphisms compose (`iso_trans`).
 - **Section 5.4.** Tracking of a function of assemblies, "⋂ₓ E(x) ⊃
   E(f x) is realized", is written ∃e. ∀x. e ⊩ E(x) ⩽ E(f x)
-  (equivalent). The claim "an ε-pre-assembly behaves like a
-  pre-assembly, but its morphisms in Sεt are those of the topos" is
-  rendered as: between ε-pre-assemblies, the morphisms of Sεt and those
-  of Set[E] coincide (full and faithful functor, identity on objects and
-  relations).
+  (equivalent). Morphisms of preAsm[E] are identified when
+  ⋂ₓ E(x) ⊃ [f x = g x] is realized, as morphisms of Sεt are identified
+  up to uniform equivalence; without this, the functors to Sεt would not
+  be faithful (two functions may differ on elements x whose E(x) has no
+  realizer).
+  - preAsm^ε[E]: functions on dom(X) are functions on the indices of the
+    branches of X that respect tree equality, tracked by
+    ⋂ₓ ⟦x ε X⟧ ⊃ ⟦f(x) ε Y⟧ and identified when ⋂ₓ ⟦x ε X⟧ ⊃
+    ⟦f(x) = g(x)⟧ is realized. Sending f to its graph is a faithful
+    functor into Sεt.
+  - ∇ uses names x̌ given by a named hypothesis `code`, injective for tree
+    equality (`code_inj`), as in ZFC. It is defined on *small*
+    pre-assemblies: in Rocq, the carriers of preAsm[E] live in a universe
+    large enough for the power objects X → Φ of the tripos, larger than
+    the branching types of V(E). Essential surjectivity uses a second
+    named hypothesis, a choice of representatives for tree equality among
+    the branches of each X (true in ZFC), and the cardinal argument of
+    the paper: X ≅ ∇(dom(X), x ↦ ⟦x ε X⟧ ∧ [x is the representative]).
+  - Between extensionally separated sets (≃ implies =, internally), the
+    morphisms of Sεt and those of Set[E] coincide (full and faithful functor, identity on
+    objects and relations).
 - **Theorem 8.** Stated with graphs: g ⊆ (ω × X) × X with
   ∀n ε ω ∀x ε X ∃!y. y ε X ∧ ⟨⟨n, x⟩, y⟩ ε g, and f ⊆ ω × X with
   ∀n ε ω ∃!y. y ε X ∧ ⟨n, y⟩ ε f, ⟨0, a⟩ ε f and
@@ -220,7 +251,10 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 
 ## Not formalised (at this stage)
 
-- the conjecture of Section 5.3 (Set[E] → Sεt[T] essentially surjective),
-  which is not proven in the paper;
+- the conjecture of Section 5.3 (Set[E] → Sεt[T] essentially surjective)
+  in general: it is proven (`EssSurj.v`) under the hypothesis that every
+  X ∈ V(E) has injective, extensionally separated names for its branches
+  (⟦ž ≃ w̌⟧ ⊃ ⟦ž = w̌⟧ realized uniformly), which holds for PCAs but is
+  not known for an arbitrary evidenced frame;
 - K1 in the strict sense (see above); collection remains a named
   hypothesis for V(E).

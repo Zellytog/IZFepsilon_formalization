@@ -1,7 +1,7 @@
 (** Check: none of the main results depends on an axiom. *)
 From IZFe Require Import Syntax Deriv ISyntax Theories Basic Extension Thm12 Arith Pairs
   Frame VE Model Realize Set_eps Cartesian Tripos Nabla Conserv
-  Graph GSubst ED Repl Ax17 Thm17 Topos Asm Recursion PCA NatModel
+  Graph GSubst ED Repl Ax17 Thm17 Topos EssSurj Asm PreAsmEps Recursion PCA NatModel
   CompSys MemSys MemChoice
   MCAFrame MCAModel NdMCA.
 
@@ -30,11 +30,20 @@ Print Assumptions SepsT.
 Print Assumptions SetE.
 Print Assumptions embed_full.
 Print Assumptions embed_faithful.
+Print Assumptions esurj_extsep.
+Print Assumptions names_iso.
+Print Assumptions N_extsep.
+Print Assumptions embed_esurj.
 Print Assumptions preAsm_tripos.
 Print Assumptions Asm.
-Print Assumptions epasm_full.
-Print Assumptions epasm_faithful.
-Print Assumptions epasm_pasm_realized.
+Print Assumptions extsep_full.
+Print Assumptions extsep_faithful.
+Print Assumptions extsep_pasm_realized.
+Print Assumptions PreAsmEps.
+Print Assumptions graphF_faithful.
+Print Assumptions NablaE_full.
+Print Assumptions NablaE_faithful.
+Print Assumptions NablaE_esurj.
 Print Assumptions thm8.
 Print Assumptions thm8_closed.
 Print Assumptions pca_frame.
