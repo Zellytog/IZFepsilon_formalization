@@ -283,16 +283,50 @@ Proof.
   eapply peq_trans; [|apply Hφ]. apply Hp. exact (proj2 (teq_br s l l' t H)).
 Qed.
 
-(** ⟦𝒫(x)⟧ ≜ {(⊤, b_g) | g : dom(x) → Φ₀}, b_g ≜ {(g(t) ∧ ψₜ, xₜ)}. *)
+(** ⟦𝒫(x)⟧ ≜ {(⊤, b_{y,g}) | y ⊆ dom(x), g : y → Φ₀},
+    b_{y,g} ≜ {(g(t) ∧ ψₜ, xₜ) | t ∈ y}.
+
+    The parts y ⊆ dom(x) are predicates on the branches of x. The case
+    y = dom(x) has its own branches (b_g below, with the shape of x), so
+    that the interpretation of {α ε x | φ} is literally a branch of
+    ⟦𝒫(x)⟧ (tree equality compares the index types of the branches). In
+    ZFC, both describe the same sets. *)
 Definition bsub (x : V) (g : idx x -> Φ0) : V := existT _ (projT1 x) (rel (projT1 x) (projT2 x) (fun t => dec (g t))).
 
-Definition vpower (x : V) : V :=
-  existT _ (node (idx x -> Φ0) (fun _ => projT1 x)) (fun g => (ftop, rel (projT1 x) (projT2 x) (fun t => dec (g t)))).
+(** Indices of the branches of ⟦𝒫(x)⟧: a total g, or a part y with g : y → Φ₀. *)
+Definition pidx (x : V) : Type := ((idx x -> Φ0) + { y : idx x -> Prop & { t : idx x | y t } -> Φ0 })%type.
+
+(** The shapes and labels of the branches depend only on the shape of x
+    for the shapes, so that tree equality is preserved. *)
+Definition pshape (x : V) (p : pidx x) : shape :=
+  match p with
+  | inl _ => projT1 x
+  | inr q => node { t : idx x | projT1 q t } (fun s => subS (projT1 x) (proj1_sig s))
+  end.
+
+Definition plab (x : V) (p : pidx x) : lab (pshape x p) :=
+  match p as p0 return lab (pshape x p0) with
+  | inl g => rel (projT1 x) (projT2 x) (fun t => dec (g t))
+  | inr q => fun s => (fand (dec (projT2 q s)) (lbl x (proj1_sig s)), snd (labS (projT1 x) (projT2 x) (proj1_sig s)))
+  end.
+
+Definition pbr (x : V) (p : pidx x) : V := existT _ (pshape x p) (plab x p).
+
+(** The branch for a part y and g : y → Φ₀. *)
+Definition psub (x : V) (y : idx x -> Prop) (g : { t : idx x | y t } -> Φ0) : V := pbr x (inr (existT _ y g)).
+
+Definition vpower (x : V) : V := existT _ (node (pidx x) (pshape x)) (fun p => (ftop, plab x p)).
+
+Lemma sub_vpower x p : sub (vpower x) p = pbr x p.
+Proof. reflexivity. Qed.
 
 Lemma vpower_proper x x' : teq x x' -> teq (vpower x) (vpower x').
 Proof.
   destruct x as [s l], x' as [s' l']. intros [E H]; cbn in *. destruct E.
-  exists eq_refl. intros g. split; [apply peq_refl|]. apply rel_proper; [exact H|]. intros; apply peq_refl.
+  exists eq_refl. cbn. intros [g|[y g]]; split; try apply peq_refl; cbn.
+  - apply rel_proper; [exact H|]. intros; apply peq_refl.
+  - intros [t Ht]. destruct (leq_lab s l l' H t) as [H1 H2].
+    split; [apply fand_proper; [apply peq_refl|exact H1]|exact H2].
 Qed.
 
 (** ω: sₙ ≜ Sⁿ(∅), S(b) ≜ ⋃{b, {b, b}}, codes ⌜0⌝ ≜ inl ∧ ⊤, ⌜n+1⌝ ≜ inr ∧ ⌜n⌝. *)

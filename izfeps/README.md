@@ -65,7 +65,7 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | Notation 19 | `Sec4_Realizability/Frame.v` | `e_app`, `n_orI1/2`, `n_orE`, `f_exI`, `f_exE`, `fbr` |
 | Def. 20–21 (operad, fixed point) | `Sec4_Realizability/Frame.v` | `eexp`, `eeval`, `fixpoint_comb` |
 | Def. 24 (V(E)) | `Sec4_Realizability/VE.v` | labelled Aczel trees `V`, equality `teq` |
-| Def. 25 (interpretation) | `Sec4_Realizability/VE.v`, `Model.v` | `eps`, `vmem`, `vsub`, `veqv`, `veq`, `vempty`, `vpair`, `vunion`, `vpower`, `vsep`, `vomega`, `vrepl`; `evt`/`evf` |
+| Def. 25 (interpretation) | `Sec4_Realizability/VE.v`, `Model.v` | `eps`, `vmem`, `vsub`, `veqv`, `veq`, `vempty`, `vpair`, `vunion`, `vpower` (branches `pbr`: `bsub` for y = dom(x), `psub` for a part y), `vsep`, `vomega`, `vrepl`; `evt`/`evf` |
 | — ("standard interpretation of formula constructors") | `Sec4_Realizability/Model.v` | `soundness` |
 | Theorem 26 | `Sec4_Realizability/Realize.v` | `thm26`, `IZFe_realized` (semantic realizers `R_*`, foundation `R_ind` through the fixed point) |
 | Def. 27 (Sεt) | `Sec5_IntensionalSets/Set_eps.v` | `shom`, `sheq`, `sid`, `scomp`, `Seps` |
@@ -122,6 +122,14 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
   K1 in the strict sense (acceptable numbering of partial recursive
   functions, universal function, s-m-n), which would require a
   computability development of its own.
+- **⟦𝒫(x)⟧** ≜ {(⊤, {(φ(ψ, a) ∧ ψ, a) | (ψ, a) ∈ y}) | y ⊆ x, φ : y → Φ}:
+  the parts y are predicates on the branches of x, and φ goes through Φ₀.
+  Tree equality compares the index types of the branches, so the case
+  y = x has its own branches (`bsub`, with the shape of x): this way the
+  interpretation of {α ε x | φ} is literally a branch of ⟦𝒫(x)⟧. In ZFC,
+  these branches are the same sets as those for y = x. The shapes of the
+  branches depend only on the shape of x (`pshape`), so that ⟦𝒫(x)⟧
+  respects tree equality.
 - **⟦x ε y⟧** is that of the paper: ⋃ of the labels of the branches of y
   equal (as trees) to x.
 - **⟦x = y⟧** is Leibniz equality on the compatible predicates on the
