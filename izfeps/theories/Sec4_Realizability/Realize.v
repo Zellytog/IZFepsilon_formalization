@@ -143,7 +143,7 @@ Proof.
   set (g := fun t : idx X => enc (eps (sub X t) a)).
   apply (n_exI (fun b : V => fand (eps b (vpower X)) (fall (fun z : V => fiff (eps z b) (fand (eps z X) (eps z a))))) (bsub X g)).
   apply n_pair.
-  - eapply (n_eps_in _ _ (vpower X) g); [reflexivity|]. apply f_top.
+  - eapply (n_eps_in _ _ (vpower X) (inl g)); [reflexivity|]. apply f_top.
   - apply n_gen; intros z. apply n_iff.
     + eapply n_eps_el; [apply n_hyp0|]. intros t Ht. apply n_pair.
       * eapply (n_eps_in _ _ X t); [exact Ht|]. eapply n_snd, n_hyp0.
@@ -307,7 +307,7 @@ Qed.
 
 Lemma R_seppow : exists e, forall a (φ : V -> pcar F), Pproper F φ -> ftop —[e]→ eps (vsep a φ) (vpower a).
 Proof.
-  eexists. intros a φ Hφ. eapply (n_eps_in _ _ (vpower a) (fun t => enc (φ (sub a t)))); [|apply f_top].
+  eexists. intros a φ Hφ. eapply (n_eps_in _ _ (vpower a) (inl (fun t => enc (φ (sub a t))))); [|apply f_top].
   destruct a as [s l]. exists eq_refl. cbn. apply rel_proper; [apply leq_refl|]. intros t. apply dec_enc.
 Qed.
 
@@ -320,7 +320,10 @@ Proof.
   - apply n_pair; [|apply n_hyp0].
     eapply n_eps_el; [apply n_wk, n_hyp0|]. intros g Hg.
     eapply n_eps_el; [eapply n_eq; [apply eps_proper; [reflexivity|symmetry; exact Hg]|apply n_wk, n_hyp0]|].
-    intros t Ht. eapply (n_eps_in _ _ X t); [exact Ht|]. eapply n_snd, n_hyp0.
+    (* a branch of b_g, or of b_{y,g} for a part y: in both cases a branch of X *)
+    destruct g as [g|[y g]]; intros t Ht.
+    + eapply (n_eps_in _ _ X t); [exact Ht|]. eapply n_snd, n_hyp0.
+    + eapply (n_eps_in _ _ X (proj1_sig t)); [exact Ht|]. eapply n_snd, n_hyp0.
   - eapply n_snd, n_hyp0.
 Qed.
 

@@ -601,7 +601,7 @@ Proof.
 Qed.
 
 Lemma chi_in β : ftop —[e_comp e_top e_exI]→ eps (chi β) (vpower X).
-Proof. eapply (n_eps_in F _ _ (vpower X) (fun t => enc (φ (kp F (sub X t) β)))); [reflexivity|apply f_top]. Qed.
+Proof. eapply (n_eps_in F _ _ (vpower X) (inl (fun t => enc (φ (kp F (sub X t) β))))); [reflexivity|apply f_top]. Qed.
 
 Definition fpow : shom F Y (vpower X).
 Proof.
