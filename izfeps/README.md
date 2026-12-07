@@ -76,9 +76,11 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | Section 5.3: Sεt[T] (objects (X, ≈), functional relations) | `Sec5_IntensionalSets/Topos.v` | `per`, `tob`, `thom`, `SepsT` (category) |
 | Section 5.3: Set[E], and Set[E] → Sεt[T] full subcategory | `Sec5_IntensionalSets/Topos.v` | `ehom`, `SetE`, `eqvX`/`perX` (x ≈X x'), `embed`, `embed_full`, `embed_faithful` |
 | Def. 31 (extensionally separated sets, ExtSep(E)), and ExtSep(E) → Set[E] fully faithful; Remark 36 (in V(E)⁺) | `Sec5_IntensionalSets/Asm.v` | `extsep`, `vplus` (V(E)⁺), `extsep_plus`, `extsep_pasm`; Sεt = Set[E] between such sets: `extsep_embed`, `extsep_full`, `extsep_faithful` |
+| Remark after Def. 31: ω is extensionally separated in every V(E) (derivation in IZF⁻ε by induction on ω, then soundness) | `Sec5_IntensionalSets/OmegaSep.v` | in IZF⁻ε: `mem_asym` (no a ∈ b ∈ a), `empty_suc`, `suc_inj`, `omega_sep`; in V(E): `omega_extsep` |
 | Lemma 32: objects (X, ≈) with X extensionally separated are in the essential image of Set[E] → Sεt[T] | `Sec5_IntensionalSets/EssSurj.v` | `esurj_extsep`; quotient X/≈: classes `cl`, `Y`, isomorphism `Rto`, `Rback`, `iso_A`, `iso_B` |
 | Theorem 33 (proof): with injective names, (X, ≈) ≅ a copy (Ň_X, ≈_N) on the names, extensionally separated if the names are | `Sec5_IntensionalSets/EssSurj.v` | `NA`, `Nto`, `Nback`, `names_iso`, `N_extsep` |
 | Theorem 33: Set[E] ⊆ Sεt[T] is an equivalence when names are extensionally separated | `Sec5_IntensionalSets/EssSurj.v` | `embed_esurj` (with `embed_full`, `embed_faithful`) |
+| Theorem 33 for PCAs: names are extensionally separated (⟦x̌ ≃ y̌⟧ inhabited ⇒ x, y extensionally equal), hence Set[E] ≃ Sεt[T] | `Examples/PCANames.v` | pure sets `zset`, `zeq`, names `check`; `veqv_check`, `check_inj`, `check_sep`; `pca_embed_esurj` (branches named by pure sets, injectively up to `zeq`) |
 | Def. 34 (pre-assemblies; assemblies) | `Sec5_IntensionalSets/Asm.v` | `pasm`, `ahom`, `aheq` (morphisms identified when ⋂ₓ E(x) ⊃ [f x = g x] is realized), `preAsm`, `Asm` |
 | Section 5.4: the preAsm[E]-tripos | `Sec5_IntensionalSets/Asm.v` | `preAsm_cart`, `afib`, `preAsm_tripos` |
 | Def. 35: preAsm^ε[E] inside Sεt | `Sec5_IntensionalSets/PreAsmEps.v` | `pehom` (tracked functions on dom(X)), `peeq`, `PreAsmEps`; graph functor to Sεt: `graphF`, `graphF_faithful` |
