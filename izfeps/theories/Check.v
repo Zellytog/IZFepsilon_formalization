@@ -1,7 +1,7 @@
 (** Check: none of the main results depends on an axiom. *)
 From IZFe Require Import Syntax Deriv ISyntax Theories Basic Extension Thm12 Arith Pairs
   Frame VE Model Realize Set_eps Cartesian Tripos Nabla Conserv
-  Graph GSubst ED Repl Ax17 Thm17 Topos EssSurj Asm PreAsmEps PreAsmFib OmegaSep Recursion PCA NatModel PCANames
+  Graph GSubst ED Repl Ax17 Thm17 Topos EssSurj Asm PreAsmEps PreAsmFib OmegaSep Recursion PCA NatModel PCANames FrameRec McCarty
   CompSys MemSys MemChoice
   MCAFrame MCAModel NdMCA.
 
@@ -56,6 +56,14 @@ Print Assumptions omega_extsep.
 Print Assumptions veqv_check.
 Print Assumptions check_sep.
 Print Assumptions pca_embed_esurj.
+Print Assumptions frame_rec.
+Print Assumptions eqm_unfold.
+Print Assumptions eq_fwd.
+Print Assumptions eq_bwd.
+Print Assumptions veqv_fg.
+Print Assumptions mc_fV.
+Print Assumptions mc_sentence.
+Print Assumptions mc_gV.
 Print Assumptions thm8.
 Print Assumptions thm8_closed.
 Print Assumptions pca_frame.

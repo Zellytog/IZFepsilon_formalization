@@ -30,7 +30,8 @@ All files live under the logical prefix `IZFe` (`-Q theories IZFe` in `_RocqProj
 | `theories/Sec3_Conservativity` | Section 3: IZF, Lemmas 10, 11, 16, Theorems 12 and 17 (extension by definition) |
 | `theories/Sec4_Realizability` | Section 4: evidenced frames, V(E), soundness, Theorem 26 |
 | `theories/Sec5_IntensionalSets` | Section 5: Sεt, the Sεt-tripos, ∇, Sεt[T] and Set[E], assemblies |
-| `theories/Examples` | PCAs as evidenced frames, a PCA on ℕ and its model V(E) |
+| `theories/Examples` | PCAs as evidenced frames, a PCA on ℕ and its model V(E), names for PCAs |
+| `theories/Comparison` | Section 4.4: comparison with McCarty's and Krivine's models |
 | `theories/MCA` | Monadic combinatory algebras (Cohen–Grunfeld–Kirst–Miquey): frame, fixed point, model, a non-deterministic instance |
 | `theories/Memoization` | Computational systems (Cohen–Miquey–Tate), memoized streams, CC and DC |
 | `theories/Check.v` | `Print Assumptions` on the main results |
@@ -68,6 +69,9 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | Def. 25 (interpretation) | `Sec4_Realizability/VE.v`, `Model.v` | `eps`, `vmem`, `vsub`, `veqv`, `veq`, `vempty`, `vpair`, `vunion`, `vpower` (branches `pbr`: `bsub` for y = dom(x), `psub` for a part y), `vsep`, `vomega`, `vrepl`; `evt`/`evf` |
 | — ("standard interpretation of formula constructors") | `Sec4_Realizability/Model.v` | `soundness` |
 | Theorem 26 | `Sec4_Realizability/Realize.v` | `thm26`, `IZFe_realized` (semantic realizers `R_*`, foundation `R_ind` through the fixed point) |
+| — (realized well-founded recursion, with a fixed point combinator) | `Comparison/FrameRec.v` | `Hrec`, `frame_rec`, `n_rec` |
+| Section 4.4: McCarty's model over a PCA | `Comparison/McCarty.v` | sets `mset`; Kleene connectives `pinter`, `punion`, `por`, `sing`; `EQ`, `eqm`, `mmem`, `msub`, McCarty's clause `eqm_unfold`; formulas `mc` |
+| Section 4.4: comparison with McCarty's model | `Comparison/McCarty.v` | translations `fV` (f) and `gV` (g); atoms: `eq_fwd`, `eq_bwd`, `mem_fwd`, `mem_bwd`, `sub_fwd`, `sub_bwd`; ⟦z ≃ f(g(z))⟧: `veqv_fg`; formulas of IZF: `mc_fV` (at f(x⃗)), `mc_gV` (at x⃗ and g(x⃗)); sentences: `mc_sentence` |
 | Def. 27 (Sεt) | `Sec5_IntensionalSets/Set_eps.v` | `shom`, `sheq`, `sid`, `scomp`, `Seps` |
 | Prop. 28 (Sεt is cartesian) | `Sec5_IntensionalSets/Cartesian.v` | `Seps_cart` |
 | Def. 29 (tripos, Pitts) | `Sec5_IntensionalSets/Tripos.v` | `preheyting`, `tripos` |
