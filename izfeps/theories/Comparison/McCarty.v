@@ -31,7 +31,7 @@ Section McCarty.
 
 Context (P : pca).
 
-Local Notation F := (pca_frame P).
+Local Abbreviation F := (pca_frame P).
 Local Abbreviation V := (@V F).
 
 #[local] Instance teq_equivM : Equivalence (@teq F).
