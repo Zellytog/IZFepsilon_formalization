@@ -43,7 +43,8 @@ All files live under the logical prefix `IZFe` (`-Q theories IZFe` in `_RocqProj
 | `theories/Sec3_Conservativity` | Section 3: IZF, Lemmas 10, 11, 16, Theorems 12 and 17 (extension by definition) |
 | `theories/Sec4_Realizability` | Section 4: evidenced frames, V(E), soundness, Theorem 26 |
 | `theories/Sec5_IntensionalSets` | Section 5: Sεt, the Sεt-tripos, ∇, Sεt[T] and Set[E], assemblies |
-| `theories/Examples` | PCAs as evidenced frames, a PCA on ℕ and its model V(E) |
+| `theories/Examples` | PCAs as evidenced frames, a PCA on ℕ and its model V(E), names for PCAs |
+| `theories/Comparison` | Section 4.4: comparison with McCarty's and Krivine's models |
 | `theories/MCA` | Monadic combinatory algebras (Cohen–Grunfeld–Kirst–Miquey): frame, fixed point, model, a non-deterministic instance |
 | `theories/Memoization` | Computational systems (Cohen–Miquey–Tate), memoized streams, CC and DC |
 | `theories/Check.v` | `Print Assumptions` on the main results |
@@ -81,6 +82,12 @@ The folders follow the paper, not the dependency order: Theorems 7 and 8
 | Def. 25 (interpretation) | `Sec4_Realizability/VE.v`, `Model.v` | `eps`, `vmem`, `vsub`, `veqv`, `veq`, `vempty`, `vpair`, `vunion`, `vpower` (branches `pbr`: `bsub` for y = dom(x), `psub` for a part y), `vsep`, `vomega`, `vrepl`; `evt`/`evf` |
 | — ("standard interpretation of formula constructors") | `Sec4_Realizability/Model.v` | `soundness` |
 | Theorem 26 | `Sec4_Realizability/Realize.v` | `thm26`, `IZFe_realized` (semantic realizers `R_*`, foundation `R_ind` through the fixed point) |
+| — (realized well-founded recursion, with a fixed point combinator) | `Comparison/FrameRec.v` | `Hrec`, `frame_rec`, `n_rec` |
+| Section 4.4: McCarty's model over a PCA | `Comparison/McCarty.v` | sets `mset`; Kleene connectives `pinter`, `punion`, `por`, `sing`; `EQ`, `eqm`, `mmem`, `msub`, McCarty's clause `eqm_unfold`; formulas `mc` |
+| Section 4.4: comparison with McCarty's model | `Comparison/McCarty.v` | translations `fV` (f) and `gV` (g); atoms: `eq_fwd`, `eq_bwd`, `mem_fwd`, `mem_bwd`, `sub_fwd`, `sub_bwd`; ⟦z ≃ f(g(z))⟧: `veqv_fg`; formulas of IZF: `mc_fV` (at f(x⃗)), `mc_gV` (at x⃗ and g(x⃗)); sentences: `mc_sentence` |
+| Section 4.4: realizability algebras (λc-calculus, pole closed under anti-reduction) and their evidenced frame E(A) | `Comparison/KAM.v` | `term`, `stack`, `subst`; realizers `real` (∣A∣), `arr`; simple types over falsity values and Krivine's adequacy lemma `adequacy`; the frame `kframe` (∧ = ∀X((φ → ψ → X) → X), ⊃⋂ = |φ|·⋃S); Turing's fixed point `kyfix`, `kfixpoint` |
+| Section 4.4: Krivine's model V(A) | `Comparison/Krivine.v` | sets `kset`; ∥a ⊆ b∥, ∥b ⊆ a∥ by `KS`, `ksub`, `knin` (∉), `kmem`, Krivine's definition `ksub_unfold`; connectives `kall`, `kbot`, `kor`, `kex`; formulas `kv`; double negation elimination with cc `kdne` |
+| Section 4.4: comparison with Krivine's model | `Comparison/Krivine.v` | translations `fK` (f, labels ¬{π}) and `gK` (g, stacks of ∥¬A∥); atoms: `sub_fwd`, `sub_bwd`, `mem_fwd`, `mem_bwd` (generic steps `gen1`–`gen4`); ⟦z ≃ f(g(z))⟧: `veqv_fg` (witness captured with cc: `ew`); formulas of IZF: `kv_fK`, `kv_gK`; sentences: `kv_sentence`, `krivine_sentence` (realized by a closed term in V(A) iff in V(E(A))) |
 | Def. 27 (Sεt) | `Sec5_IntensionalSets/Set_eps.v` | `shom`, `sheq`, `sid`, `scomp`, `Seps` |
 | Prop. 28 (Sεt is cartesian) | `Sec5_IntensionalSets/Cartesian.v` | `Seps_cart` |
 | Def. 29 (tripos, Pitts) | `Sec5_IntensionalSets/Tripos.v` | `preheyting`, `tripos` |
