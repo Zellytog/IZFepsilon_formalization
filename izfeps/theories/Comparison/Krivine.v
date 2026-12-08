@@ -48,7 +48,7 @@ Context (pole_grab : forall t u π, pole (substK 0 u t) π -> pole (lamK t) (pus
 Context (pole_save : forall t π, pole t (push (kontK π) π) -> pole ccK (push t π)).
 Context (pole_restore : forall π t π', pole t π -> pole (kontK π) (push t π')).
 
-Local Notation F := (kframe Ins Bot pole pole_push pole_grab pole_save pole_restore).
+Local Abbreviation F := (kframe Ins Bot pole pole_push pole_grab pole_save pole_restore).
 Local Abbreviation V := (@V F).
 Local Abbreviation real := (KAM.real Ins Bot pole).
 Local Abbreviation arr := (KAM.arr Ins Bot).
