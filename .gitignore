@@ -12,3 +12,4 @@ RocqMakefile
 RocqMakefile.conf
 CoqMakefile
 CoqMakefile.conf
+html/

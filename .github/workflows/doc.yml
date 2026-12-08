@@ -1,0 +1,63 @@
+# Builds the formalization with Rocq 9.2, generates its HTML documentation
+# (rocq doc, statements only) and publishes it on GitHub Pages:
+#   https://zellytog.github.io/IZFepsilon_formalization/toc.html
+# Requires Settings > Pages > Build and deployment > Source = "GitHub Actions".
+# Since the whole development (including theories/Check.v) is compiled, this
+# also serves as continuous integration; pull requests are built but not
+# deployed.
+name: doc
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: doc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: coq-community/docker-coq-action@v1
+        with:
+          custom_image: 'rocq/rocq-prover:9.2'
+          custom_script: |
+            startGroup "Workaround permission issue"
+              sudo chown -R 1000:1000 .
+            endGroup
+            startGroup "Versions"
+              rocq --version
+              opam list rocq-stdlib
+            endGroup
+            startGroup "Build the formalization"
+              make -C izfeps -j2
+            endGroup
+            startGroup "Generate the documentation"
+              make -C izfeps doc
+            endGroup
+      - name: Revert permissions
+        if: ${{ always() }}
+        run: sudo chown -R 1001:116 .
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: izfeps/html
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
