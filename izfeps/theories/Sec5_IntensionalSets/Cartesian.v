@@ -1,4 +1,4 @@
-(** * Sεt is cartesian (Proposition 28)
+(** * Sεt is cartesian (Proposition 33)
 
     x × y ≜ {(φ ∧ ψ, ⟨α, β⟩) | (φ, α) ∈ x, (ψ, β) ∈ y}, with Kuratowski
     pairs built in V(E). Their injectivity for Leibniz equality is the

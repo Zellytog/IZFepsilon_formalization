@@ -1,6 +1,6 @@
 (** * Assemblies (Section 5.4)
 
-    - Definition 31: pre-assemblies (X, E) with E : X → Φ, and assemblies
+    - Definition 38: pre-assemblies (X, E) with E : X → Φ, and assemblies
       (each E(x) realized); morphisms are the functions tracked by an
       evidence: ⋂_x E(x) ⊃ E(f x) is realized, which we write in the
       equivalent form ∃e. ∀x. e ⊩ E(x) ⩽ E(f x). Two morphisms f, g are
@@ -9,7 +9,7 @@
       uniform equivalence.
     - The preAsm[E]-tripos: T(X, E) ≜ {x ↦ φ(x) ∧ E(x)}, that is Φ^X
       preordered by φ ⊑ ψ ≜ ∃e. ∀x. e ⊩ E(x) ∧ φ(x) ⩽ ψ(x). It is a tripos
-      in the sense of Definition 29 (Pitts).
+      in the sense of Definition 34 (Pitts).
     - The sets X ∈ V(E) for which ⋂_{x, x'} ⟦x ε X⟧ ∧ ⟦x' ε X⟧ ∧ ⟦x ≃ x'⟧
       ⊃ ⟦x = x'⟧ is realized: the extensionally separated sets ([extsep];
       the ε-pre-assemblies of an earlier version of the paper), and their
@@ -46,7 +46,7 @@ Section PreAsm.
 
 Context (F : frame).
 
-(** ** Pre-assemblies and assemblies (Definition 31) *)
+(** ** Pre-assemblies and assemblies (Definition 38) *)
 
 Record pasm := { car : Type; ex : car -> pcar F }.
 

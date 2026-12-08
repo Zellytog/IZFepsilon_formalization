@@ -418,11 +418,11 @@ Local Abbreviation ev := (evf F Φ0 dec coll).
 Lemma ev_env (ρ ρ' : nat -> V) φ : (forall n, ρ n = ρ' n) -> ev ρ φ ≡ ev ρ' φ.
 Proof. intros H. apply (ev_proper F Φ0 dec coll coll_proper). intros n. rewrite H. reflexivity. Qed.
 
-(** Transport along ≃ for the formulas of IZF (Lemma 11 and soundness). *)
+(** Transport along ≃ for the formulas of IZF (Lemma 14 and soundness). *)
 Lemma transport (φ : iform) : exists e, forall ρ z z', fand (veqv z z') (ev (z .: ρ) (Extension.tr φ)) —[e]→ ev (z' .: ρ) (Extension.tr φ).
 Proof.
   assert (H : [fEqv x0 x1] ⊢m fImp (subf (x0 .: fun n => tvar (S (S n))) (Extension.tr φ)) (subf (x1 .: fun n => tvar (S (S n))) (Extension.tr φ))).
-  { apply lemma11_imp. intros [|n]; [apply p_ax; left; reflexivity|apply eqv_refl_t]. }
+  { apply lemma14_imp. intros [|n]; [apply p_ax; left; reflexivity|apply eqv_refl_t]. }
   destruct (sem F Φ0 enc dec dec_enc coll coll_proper coll_spec yfix yfix_spec _ _ H) as [e He].
   eexists. intros ρ z z'.
   eapply fent_eq_r; [apply ((proj2 (ev_subst F Φ0 dec coll coll_proper)) (Extension.tr φ) (x1 .: fun n => tvar (S (S n))) (z .: z' .: ρ) (z' .: ρ)); intros [|n]; reflexivity|].
@@ -600,9 +600,9 @@ Proof.
   intros Hb. destruct veqv_fg as [er Her].
   assert (Hst : forall i, gam n ⊢m fEqv (sgm i) (tau i)).
   { intros i. unfold sgm, tau. destruct (Nat.ltb_spec i n); [apply p_ax, gam_In; assumption|apply eqv_refl_t]. }
-  destruct (sem F Φ0 enc dec dec_enc coll coll_proper coll_spec yfix yfix_spec _ _ (lemma11_imp φ _ _ _ Hst)) as [e He].
+  destruct (sem F Φ0 enc dec dec_enc coll coll_proper coll_spec yfix yfix_spec _ _ (lemma14_imp φ _ _ _ Hst)) as [e He].
   destruct (sem F Φ0 enc dec dec_enc coll coll_proper coll_spec yfix yfix_spec _ _
-              (lemma11_imp φ _ _ _ (fun i => eqv_sym_t _ _ _ (Hst i)))) as [e' He'].
+              (lemma14_imp φ _ _ _ (fun i => eqv_sym_t _ _ _ (Hst i)))) as [e' He'].
   assert (Es : forall ρ, ev (rho2 ρ) (subf sgm (Extension.tr φ)) ≡ ev ρ (Extension.tr φ)).
   { intros ρ. apply (proj2 (ev_subst F Φ0 dec coll coll_proper)). intros i. rewrite rho2_sgm. reflexivity. }
   assert (Et : forall ρ, ev (rho2 ρ) (subf tau (Extension.tr φ)) ≡ ev (fun k => fV (gV (ρ k))) (Extension.tr φ)).

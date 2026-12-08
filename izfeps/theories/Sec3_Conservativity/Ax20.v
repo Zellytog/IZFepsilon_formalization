@@ -1,4 +1,4 @@
-(** * Theorem 17: the axioms of IZF⁺ε, translated, are theorems of IZF *)
+(** * Theorem 20: the axioms of IZF⁺ε, translated, are theorems of IZF *)
 
 From Stdlib Require Import List Arith Lia.
 Import ListNotations.

@@ -1,8 +1,8 @@
-(** * Theorem 12: IZF⁻ε ⊢ IZF^ε
+(** * Theorem 15: IZF⁻ε ⊢ IZF^ε
 
     Each axiom of IZF, once translated, is a theorem of IZF⁻ε; hence the
     translation sends derivations of IZF to derivations of IZF⁻ε (the
-    Leibniz rule for ≃ is Lemma 11). *)
+    Leibniz rule for ≃ is Lemma 14). *)
 
 From Stdlib Require Import List Arith Lia.
 Import ListNotations.
@@ -132,7 +132,7 @@ Proof.
       axm (M_sep (renf (upr S) (renf (upr S) (tr φ))) (tvar (S (S y))) x0). iffm 0; [hyp|]. dand 0.
       split_and.
       * axm (M_mem x1 (tvar (S (S y)))). iffr 0. exists_ x0. split_and; hyp.
-      * eapply (l11_conv _ φ (x0 .: fun k => tvar (S (S k))) (x1 .: fun k => tvar (S (S k)))).
+      * eapply (l14_conv _ φ (x0 .: fun k => tvar (S (S k))) (x1 .: fun k => tvar (S (S k)))).
         -- intros [|n]; cbn; [lem eqv_sym (sl [x1; x0]); hyp|apply eqv_refl_t].
         -- fnorm.
         -- apply (p_conv _ _ (inst (renf (upr S) (renf (upr S) (tr φ))) x0)); [fnorm|hyp].
@@ -141,7 +141,7 @@ Proof.
       exists_ x0. split_and; [hyp|].
       conv (fEps x0 (tsep (tvar (S (S y))) (renf (upr S) (renf (upr S) (tr φ))))).
       axm (M_sep (renf (upr S) (renf (upr S) (tr φ))) (tvar (S (S y))) x0). iffr 0. split_and; [hyp|].
-      eapply (l11_conv _ φ (x1 .: fun k => tvar (S (S k))) (x0 .: fun k => tvar (S (S k)))).
+      eapply (l14_conv _ φ (x1 .: fun k => tvar (S (S k))) (x0 .: fun k => tvar (S (S k)))).
       -- intros [|n]; cbn; [hyp|apply eqv_refl_t].
       -- fnorm.
       -- apply (p_conv _ _ (shf (subf (ups (tsep (tvar y) (tr φ) .: tvar)) (renf (upr S) (tr φ))))); [fnorm|hyp].
@@ -158,7 +158,7 @@ Proof.
       spec 6 x0. mp 0; [hyp|]. dex 0. dand 0.
       (* β = 0, α' = 1, α = 2, b = 3 *)
       exists_ x0. split_and; [apply eps_mem_t; hyp|].
-      eapply (l11_conv _ ψ (x0 .: x1 .: fun k => tvar (S (S (S (S k))))) (x0 .: x2 .: fun k => tvar (S (S (S (S k)))))).
+      eapply (l14_conv _ ψ (x0 .: x1 .: fun k => tvar (S (S (S (S k))))) (x0 .: x2 .: fun k => tvar (S (S (S (S k)))))).
       -- intros [|[|n]]; cbn; [apply eqv_refl_t|lem eqv_sym (sl [x2; x1]); hyp|apply eqv_refl_t].
       -- fnorm.
       -- apply (p_conv _ _ (subf (ups (x0 .: tvar)) (renf (upr (upr S)) (renf (upr (upr S)) (renf (upr (upr S)) (tr ψ)))))); [fnorm|hyp].
@@ -170,16 +170,16 @@ Proof.
       axm (M_mem x0 x1). iffm 0; [hyp|]. dex 0. dand 0.
       (* y' = 0, y = 1, x = 2 *)
       spec 7 x0. mp 0; [hyp|].
-      eapply (l11_conv _ φ (x0 .: fun k => tvar (S (S (S k)))) (x1 .: fun k => tvar (S (S (S k))))).
+      eapply (l14_conv _ φ (x0 .: fun k => tvar (S (S (S k)))) (x1 .: fun k => tvar (S (S (S k))))).
       -- intros [|n]; cbn; [lem eqv_sym (sl [x1; x0]); hyp|apply eqv_refl_t].
       -- fnorm.
       -- convh 0 (subf (x0 .: fun k => tvar (S (S (S k)))) (tr φ)). hyp.
     + convh 0 (tr φ). hyp.
 Qed.
 
-(** ** Theorem 12 *)
+(** ** Theorem 15 *)
 
-Theorem thm12 Γ φ : iprv IZF Γ φ -> prv IZFm (map tr Γ) (tr φ).
+Theorem thm15 Γ φ : iprv IZF Γ φ -> prv IZFm (map tr Γ) (tr φ).
 Proof.
   assert (M : forall Γ, map tr (map ish Γ) = map shf (map tr Γ)).
   { intros Δ. rewrite !map_map. apply map_ext. intros; apply tr_ish. }
@@ -201,10 +201,10 @@ Proof.
   - rewrite tr_inst in IHiprv. eapply p_exI; eauto.
   - eapply p_exE; [eauto|]. rewrite <- M, <- tr_ish. exact IHiprv2.
   - apply eqv_refl_t.
-  - rewrite tr_inst in *. eapply (l11_conv _ φ (tvar m .: tvar) (tvar n .: tvar)); [|reflexivity|exact IHiprv2].
+  - rewrite tr_inst in *. eapply (l14_conv _ φ (tvar m .: tvar) (tvar n .: tvar)); [|reflexivity|exact IHiprv2].
     intros [|k]; cbn; [exact IHiprv1|apply eqv_refl_t].
 Qed.
 
 (** Closed form: if IZF ⊢ φ, then IZF⁻ε ⊢ φ^ε. *)
 Corollary IZFm_extends_IZF φ : iprv IZF [] φ -> prv IZFm [] (tr φ).
-Proof. apply thm12. Qed.
+Proof. apply thm15. Qed.

@@ -1,4 +1,4 @@
-(** * The Sεt-tripos (Definition 29, Proposition 30)
+(** * The Sεt-tripos (Definition 34, Proposition 35)
 
     The definition of tripos we follow is Pitts' ("Tripos theory in
     retrospect", Def. 4.3): a functor to Heyting pre-algebras on a
@@ -669,7 +669,7 @@ End Spec.
 
 End Pow.
 
-(** ** Proposition 30: x ↦ T(x) is an Sεt-tripos *)
+(** ** Proposition 35: x ↦ T(x) is an Sεt-tripos *)
 
 Section SepsTripos.
 

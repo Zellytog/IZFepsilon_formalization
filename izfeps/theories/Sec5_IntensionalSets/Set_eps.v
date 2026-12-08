@@ -1,6 +1,6 @@
 (** * The category Sεt of intensional sets (Section 5.1)
 
-    Objects: the elements of V(E). Morphisms x → y (Definition 27): the
+    Objects: the elements of V(E). Morphisms x → y (Definition 32): the
     relations F : V × V → Φ, compatible with tree equality, whose
     strictness, totality and functionality (for Leibniz equality) are
     realized; two relations are identified if they are uniformly

@@ -1,7 +1,7 @@
 (** * The model V(E) for the PCA on ℕ
 
     The frame of the PCA of the combinators coded in ℕ, with its fixed
-    point combinator, fits into Theorem 26. Φ = ℕ → Prop is "essentially
+    point combinator, fits into Theorem 31. Φ = ℕ → Prop is "essentially
     small" without any encoding (Φ₀ ≜ ℕ → Prop); only the named collection
     hypothesis remains. *)
 

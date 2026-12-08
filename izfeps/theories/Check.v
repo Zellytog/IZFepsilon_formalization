@@ -1,18 +1,18 @@
 (** Check: none of the main results depends on an axiom. *)
-From IZFe Require Import Syntax Deriv ISyntax Theories Basic Extension Thm12 Arith Pairs
+From IZFe Require Import Syntax Deriv ISyntax Theories Basic Extension Thm15 Arith Pairs
   Frame VE Model Realize Set_eps Cartesian Tripos Nabla Conserv
-  Graph GSubst ED Repl Ax17 Thm17 Topos EssSurj Asm PreAsmEps PreAsmFib OmegaSep Recursion PCA NatModel PCANames FrameRec McCarty KAM Krivine
+  Graph GSubst ED Repl Ax20 Thm20 Topos EssSurj Asm PreAsmEps PreAsmFib OmegaSep Recursion PCA NatModel PCANames FrameRec McCarty KAM Krivine
   CompSys MemSys MemChoice
   MCAFrame MCAModel NdMCA.
 
 Print Assumptions IZFm_closed.
 Print Assumptions IZFe_closed.
 Print Assumptions thm7.
-Print Assumptions lemma11.
-Print Assumptions thm12.
-Print Assumptions lemma16.
+Print Assumptions lemma14.
+Print Assumptions thm15.
+Print Assumptions lemma19.
 Print Assumptions soundness.
-Print Assumptions thm26.
+Print Assumptions thm31.
 Print Assumptions IZFe_realized.
 Print Assumptions Seps.
 Print Assumptions Seps_cart.
@@ -22,8 +22,8 @@ Print Assumptions from_to.
 Print Assumptions GT_subst.
 Print Assumptions HED.
 Print Assumptions HAX.
-Print Assumptions sound17.
-Print Assumptions thm17.
+Print Assumptions sound20.
+Print Assumptions thm20.
 Print Assumptions IZFe_iff.
 Print Assumptions IZFp_iff.
 Print Assumptions SepsT.

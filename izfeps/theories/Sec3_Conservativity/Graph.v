@@ -4,7 +4,7 @@
     ρ maps the variables of t to IZF variables. Formulas are translated
     homomorphically, atoms R(a, b) becoming
     ∃u v. G(a, u) ∧ G(b, v) ∧ R(u, v); ε and ∈ become ∈, ⊆ stays ⊆,
-    ≃ and = become =. This is the extension by definition of Theorem 13,
+    ≃ and = become =. This is the extension by definition of Theorem 16,
     done once and for all on the tower Lₙ:
     - {x ε a | φ} ↦ {z ∈ a | φ(z)};
     - {ψ(α) | α ε a} ↦ {z | (∀α ∈ a. ∃!β. ψ(α, β)) ∧ ∃α ∈ a. ψ(α, z)},

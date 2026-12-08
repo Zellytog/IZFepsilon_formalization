@@ -1,4 +1,4 @@
-(** * Lemma 10: the behaviour of ∈ in IZF⁻ε *)
+(** * Lemma 13: the behaviour of ∈ in IZF⁻ε *)
 
 From Stdlib Require Import List Arith Lia.
 Import ListNotations.

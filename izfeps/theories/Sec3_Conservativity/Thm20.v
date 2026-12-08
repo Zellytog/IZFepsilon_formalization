@@ -1,16 +1,16 @@
-(** * Theorem 17: IZF⁺ε is a conservative extension of IZF
+(** * Theorem 20: IZF⁺ε is a conservative extension of IZF
 
     The translation T (Graph.v) sends every derivation of IZF⁺ε to a
-    derivation of IZF ([sound17]): terms have unique values ([HED],
-    Repl.v), the translated axioms are theorems of IZF ([HAX], Ax17.v),
+    derivation of IZF ([sound20]): terms have unique values ([HED],
+    Repl.v), the translated axioms are theorems of IZF ([HAX], Ax20.v),
     and the rules are preserved. On formulas of L_IZF (embedded by [tr],
     Extension.v), T is the identity up to equivalence ([T_tr]). *)
 
 From Stdlib Require Import List Arith Lia.
 Import ListNotations.
-From IZFe Require Import Syntax Deriv Theories ISyntax ILogic Graph GSubst ED Repl Ax17 Extension Thm12.
+From IZFe Require Import Syntax Deriv Theories ISyntax ILogic Graph GSubst ED Repl Ax20 Extension Thm15.
 
-Theorem sound17 Γ φ : prv IZFp Γ φ -> forall ρ, map (fun A => T A ρ) Γ ⊢i T φ ρ.
+Theorem sound20 Γ φ : prv IZFp Γ φ -> forall ρ, map (fun A => T A ρ) Γ ⊢i T φ ρ.
 Proof.
   induction 1; intros ρ.
   - apply i_ax. apply (in_map (fun A => T A ρ)). exact H.
@@ -80,34 +80,34 @@ Proof. eapply i_conv; [|apply (T_tr φ Γ (fun k => k))]. rewrite iren_id by ref
 
 (** ** The theorem *)
 
-Theorem thm17 Γ φ : prv IZFp (map tr Γ) (tr φ) -> iprv IZF Γ φ.
+Theorem thm20 Γ φ : prv IZFp (map tr Γ) (tr φ) -> iprv IZF Γ φ.
 Proof.
-  intros H. pose proof (sound17 _ _ H (fun k => k)) as K.
+  intros H. pose proof (sound20 _ _ H (fun k => k)) as K.
   eapply ii_l; [apply T_tr_id|]. eapply i_cuts; [exact K|].
   intros χ Hχ. rewrite map_map in Hχ. apply in_map_iff in Hχ as (A & <- & HA).
   eapply ii_r; [apply T_tr_id|]. apply i_ax, HA.
 Qed.
 
-Corollary thm17_closed φ : prv IZFp [] (tr φ) -> iprv IZF [] φ.
-Proof. apply (thm17 []). Qed.
+Corollary thm20_closed φ : prv IZFp [] (tr φ) -> iprv IZF [] φ.
+Proof. apply (thm20 []). Qed.
 
 (** Hence IZFε and IZF⁻ε are also conservative over IZF and, with
-    Theorem 12, prove exactly the same formulas of L_IZF. *)
+    Theorem 15, prove exactly the same formulas of L_IZF. *)
 Corollary conservative_IZFe Γ φ : prv IZFe (map tr Γ) (tr φ) -> iprv IZF Γ φ.
-Proof. intros H. apply thm17. eapply prv_mono; [exact P_base|exact H]. Qed.
+Proof. intros H. apply thm20. eapply prv_mono; [exact P_base|exact H]. Qed.
 
 Corollary conservative_IZFm Γ φ : prv IZFm (map tr Γ) (tr φ) -> iprv IZF Γ φ.
-Proof. intros H. apply thm17. eapply prv_mono; [exact ext_mp|exact H]. Qed.
+Proof. intros H. apply thm20. eapply prv_mono; [exact ext_mp|exact H]. Qed.
 
 Corollary IZFm_iff Γ φ : iprv IZF Γ φ <-> prv IZFm (map tr Γ) (tr φ).
-Proof. split; [apply thm12|apply conservative_IZFm]. Qed.
+Proof. split; [apply thm15|apply conservative_IZFm]. Qed.
 
 Corollary IZFe_iff Γ φ : iprv IZF Γ φ <-> prv IZFe (map tr Γ) (tr φ).
 Proof.
-  split; [|apply conservative_IZFe]. intros H. eapply prv_mono; [exact E_base|apply thm12, H].
+  split; [|apply conservative_IZFe]. intros H. eapply prv_mono; [exact E_base|apply thm15, H].
 Qed.
 
 Corollary IZFp_iff Γ φ : iprv IZF Γ φ <-> prv IZFp (map tr Γ) (tr φ).
 Proof.
-  split; [|apply thm17]. intros H. eapply prv_mono; [exact ext_mp|apply thm12, H].
+  split; [|apply thm20]. intros H. eapply prv_mono; [exact ext_mp|apply thm15, H].
 Qed.

@@ -1,4 +1,4 @@
-(** * The theories IZF⁻ε, IZFε and IZF⁺ε (Definitions 3, 6 and 15)
+(** * The theories IZF⁻ε, IZFε and IZF⁺ε (Definitions 3, 6 and 18)
 
     Each axiom is given by a function of its arguments (terms, and a
     formula for schemes); its free variables are implicitly universal
@@ -75,7 +75,7 @@ Inductive IZFe : form -> Prop :=
 | E_seppow φ a : IZFe (A_seppow φ a)
 | E_powres x a : IZFe (A_powres x a).
 
-(** ** IZF⁺ε: IZFε plus extensionality (Definition 15) *)
+(** ** IZF⁺ε: IZFε plus extensionality (Definition 18) *)
 
 Definition A_ext x y := fImp (fEqv x y) (fEq x y).
 
