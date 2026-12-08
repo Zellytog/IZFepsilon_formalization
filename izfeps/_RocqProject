@@ -31,8 +31,10 @@ theories/Sec5_IntensionalSets/EssSurj.v
 theories/Sec5_IntensionalSets/Asm.v
 theories/Sec5_IntensionalSets/PreAsmEps.v
 theories/Sec5_IntensionalSets/PreAsmFib.v
+theories/Sec5_IntensionalSets/OmegaSep.v
 theories/Examples/PCA.v
 theories/Examples/NatModel.v
+theories/Examples/PCANames.v
 theories/Memoization/CompSys.v
 theories/Memoization/MemSys.v
 theories/Memoization/MemChoice.v
