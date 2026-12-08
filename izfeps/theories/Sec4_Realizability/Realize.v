@@ -1,4 +1,4 @@
-(** * Theorem 26: V(E) realizes the axioms of IZFε
+(** * Theorem 31: V(E) realizes the axioms of IZFε
 
     Each axiom is first realized in a semantic form (on V(E) and
     compatible predicates), by a uniform evidence: it depends neither on
@@ -422,7 +422,7 @@ Ltac semp H := destruct H as [e He]; exists e; intros ρ; eapply fent_eq_r.
 
 Ltac evsimpl := cbn [Model.evf Model.evt]; repeat setoid_rewrite evt_sht'.
 
-Theorem thm26 φ : IZFe φ -> urealized F Φ0 dec coll φ.
+Theorem thm31 φ : IZFe φ -> urealized F Φ0 dec coll φ.
 Proof.
   intros H. destruct H as [φ H|ψ a b|φ a|x a].
   - destruct H.
@@ -448,6 +448,6 @@ Qed.
 
 (** Consequence: every theorem of IZFε is realized in V(E). *)
 Corollary IZFe_realized φ : prv IZFe [] φ -> urealized F Φ0 dec coll φ.
-Proof. apply soundness_closed; [exact coll_proper|exact thm26]. Qed.
+Proof. apply soundness_closed; [exact coll_proper|exact thm31]. Qed.
 
 End Realize.

@@ -1,6 +1,6 @@
 (** * The model V(E): sets, relations and constructions (Section 4.2)
 
-    The elements of V(E) (Definition 24) are represented by labelled
+    The elements of V(E) (Definition 28) are represented by labelled
     Aczel-style trees: a shape (a family of subshapes indexed by a type)
     and, at each node, a proposition of Φ per branch. Two sets are equal
     (in the setoid sense) if they have the same shape and ≡ labels; we do
@@ -94,7 +94,7 @@ Definition mk (T : Type) (f : T -> (pcar F * V)%type) : V :=
 Lemma sub_mk T f t : teq (sub (mk T f) t) (snd (f t)).
 Proof. unfold sub; cbn. destruct (snd (f t)) as [s l]. apply teq_refl. Qed.
 
-(** ** The relations (Definition 25) *)
+(** ** The relations (Definition 30) *)
 
 (** ⟦x = y⟧, Leibniz. *)
 Definition veq (x y : V) : pcar F := leib (A := Vset) x y.

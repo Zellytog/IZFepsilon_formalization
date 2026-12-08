@@ -5,7 +5,7 @@
     - S(a) ≃ S(b) gives a ≃ b: a ∈ S(b) gives a ≃ b or a ∈ b, b ∈ S(a)
       gives b ≃ a or b ∈ a, and a ∈ b ∈ a is impossible (by ε-induction);
     - then the induction hypothesis gives a = b, hence S(a) = S(b).
-    By soundness (Theorem 26), ω ≜ ⟦ω⟧ is extensionally separated in every
+    By soundness (Theorem 31), ω ≜ ⟦ω⟧ is extensionally separated in every
     V(E): ⋂_{x,x'} ⟦x ε ω⟧ ∧ ⟦x' ε ω⟧ ∧ ⟦x ≃ x'⟧ ⊃ ⟦x = x'⟧ is realized. *)
 
 From Stdlib Require Import List.

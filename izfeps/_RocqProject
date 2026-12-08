@@ -10,14 +10,14 @@ theories/Sec3_Conservativity/Basic.v
 theories/Sec3_Conservativity/Extension.v
 theories/Sec3_Conservativity/ISyntax.v
 theories/Sec3_Conservativity/ILogic.v
-theories/Sec3_Conservativity/Thm12.v
+theories/Sec3_Conservativity/Thm15.v
 theories/Sec3_Conservativity/Conserv.v
 theories/Sec3_Conservativity/Graph.v
 theories/Sec3_Conservativity/GSubst.v
 theories/Sec3_Conservativity/ED.v
 theories/Sec3_Conservativity/Repl.v
-theories/Sec3_Conservativity/Ax17.v
-theories/Sec3_Conservativity/Thm17.v
+theories/Sec3_Conservativity/Ax20.v
+theories/Sec3_Conservativity/Thm20.v
 theories/Sec4_Realizability/Frame.v
 theories/Sec4_Realizability/VE.v
 theories/Sec4_Realizability/Model.v

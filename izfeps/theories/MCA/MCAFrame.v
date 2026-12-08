@@ -21,10 +21,10 @@
       Memoization/CompSys.v); consistency is proven for instances.
 
     We build the evidenced frame (with the universal implication of
-    Definition 18), a fixed point combinator in the sense of Definition 21
+    Definition 21), a fixed point combinator in the sense of Definition 25
     (a guarded Turing combinator: y(f) ≜ W·W with W ≜ λw. λt. f(w·w)·t,
     where W·W is pure thanks to the abstraction laws), and deduce
-    Theorem 26 for the model V(E) of any MCA. *)
+    Theorem 31 for the model V(E) of any MCA. *)
 
 From Stdlib Require Import Setoid Morphisms.
 From IZFe Require Import Frame.

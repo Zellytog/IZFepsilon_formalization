@@ -1,6 +1,6 @@
 (** * Interpretation of IZFε in V(E), and soundness of deduction
 
-    Terms are interpreted in V(E), formulas in Φ (Definition 25); the
+    Terms are interpreted in V(E), formulas in Φ (Definition 30); the
     interpretation of a binder ({x ε a | φ}, {ψ(α) | α ε a}) uses the
     interpretation of its formula, as a function from V(E) to Φ. Free
     variables are interpreted by a valuation ρ.
@@ -9,7 +9,7 @@
     valuations (free variables are universal). Deduction preserves
     realization, uniformly: this is the "standard interpretation of
     formula constructors" invoked at the end of the proof of
-    Theorem 26. *)
+    Theorem 31. *)
 
 From Stdlib Require Import List Setoid Morphisms.
 Import ListNotations.

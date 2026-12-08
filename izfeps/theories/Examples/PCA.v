@@ -9,7 +9,7 @@
 
     The frame (Cohen–Miquey–Tate): Φ = P(A), e ⊩ φ ⩽ ψ ⟺ ∀a ∈ φ, e·a↓ ∈ ψ,
     φ ⊃ ⋂S ≜ {c | ∀a ∈ φ, ∀ψ ∈ S, c·a↓ ∈ ψ}. It is a frame in the sense of
-    Definition 18 with the universal implication (for S = ∅, no definition
+    Definition 21 with the universal implication (for S = ∅, no definition
     of c·a is required). The fixed point combinator is Turing's:
     y(f) ≜ W·W with W ≜ λw. λt. f(w·w)·t.
 

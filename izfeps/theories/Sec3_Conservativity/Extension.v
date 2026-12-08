@@ -1,4 +1,4 @@
-(** * IZF⁻ε extends IZF (Section 3.1: Lemma 11 and Theorem 12)
+(** * IZF⁻ε extends IZF (Section 3.1: Lemma 14 and Theorem 15)
 
     The translation φ ↦ φ^ε reads ∈ and ⊆ as themselves and = as ≃. *)
 
@@ -40,7 +40,7 @@ Proof.
   unfold inst. rewrite subf_renf. apply subst_id. intros [|n]; reflexivity.
 Qed.
 
-(** ** Lemma 11 *)
+(** ** Lemma 14 *)
 
 Section L11.
 
@@ -51,7 +51,7 @@ Proof.
   intros H [|n]; cbn; [apply eqv_refl_t|]. apply (prv_shift _ IZFm_closed _ _ (H n)).
 Qed.
 
-Lemma lemma11_imp φ : forall Γ σ τ, (forall n, Γ ⊢m fEqv (σ n) (τ n)) ->
+Lemma lemma14_imp φ : forall Γ σ τ, (forall n, Γ ⊢m fEqv (σ n) (τ n)) ->
   Γ ⊢m fImp (subf σ (tr φ)) (subf τ (tr φ)).
 Proof.
   induction φ; intros Γ σ τ H; cbn.
@@ -80,15 +80,15 @@ Proof.
 Qed.
 
 (** The statement of the paper: if x⃗ ≃ y⃗, then φ(x⃗) ⇔ φ(y⃗). *)
-Theorem lemma11 φ Γ σ τ : (forall n, Γ ⊢m fEqv (σ n) (τ n)) ->
+Theorem lemma14 φ Γ σ τ : (forall n, Γ ⊢m fEqv (σ n) (τ n)) ->
   Γ ⊢m fIff (subf σ (tr φ)) (subf τ (tr φ)).
 Proof.
-  intros H. apply p_andI; apply lemma11_imp; [exact H|]. intros n; apply eqv_sym_t, H.
+  intros H. apply p_andI; apply lemma14_imp; [exact H|]. intros n; apply eqv_sym_t, H.
 Qed.
 
 (** Usable form: transport a translated formula along ≃. *)
-Lemma l11_conv Γ φ σ τ G : (forall n, Γ ⊢m fEqv (σ n) (τ n)) -> G = subf τ (tr φ) ->
+Lemma l14_conv Γ φ σ τ G : (forall n, Γ ⊢m fEqv (σ n) (τ n)) -> G = subf τ (tr φ) ->
   Γ ⊢m subf σ (tr φ) -> Γ ⊢m G.
-Proof. intros H -> K. eapply p_impE; [apply lemma11_imp, H|exact K]. Qed.
+Proof. intros H -> K. eapply p_impE; [apply lemma14_imp, H|exact K]. Qed.
 
 End L11.

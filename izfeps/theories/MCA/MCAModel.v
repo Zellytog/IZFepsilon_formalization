@@ -1,7 +1,7 @@
 (** * The model V(E) for a monadic combinatory algebra
 
     The evidenced frame of any MCA, with its fixed point combinator
-    (MCAFrame.v), fits into Theorem 26. Φ = A → Prop is "essentially
+    (MCAFrame.v), fits into Theorem 31. Φ = A → Prop is "essentially
     small" without any encoding (Φ₀ ≜ A → Prop); only the named collection
     hypothesis remains, as for the PCA on ℕ (Examples/NatModel.v). *)
 

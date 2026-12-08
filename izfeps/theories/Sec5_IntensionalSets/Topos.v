@@ -258,8 +258,8 @@ End Topos.
 (** ** Set[E] and the embedding into Sεt[T]
 
     Here ≃ must be, in V(E), uniformly reflexive, symmetric and
-    transitive: this is Lemma 10, transported into V(E) by soundness
-    (Theorem 26). We therefore take the hypotheses of the model again. *)
+    transitive: this is Lemma 13, transported into V(E) by soundness
+    (Theorem 31). We therefore take the hypotheses of the model again. *)
 
 Section SetE.
 
@@ -283,7 +283,7 @@ Local Notation "x ≈[ A ] y" := (pe F (tper F A) x y) (at level 65).
 Lemma sem Γ φ : prv IZFm Γ φ -> exists e, forall ρ, ctx F Φ0 dec coll ρ Γ —[e]→ evf F Φ0 dec coll ρ φ.
 Proof.
   intros H. apply (soundness F Φ0 dec coll coll_proper IZFe).
-  - apply (thm26 F Φ0 enc dec dec_enc coll coll_proper coll_spec yfix yfix_spec).
+  - apply (thm31 F Φ0 enc dec dec_enc coll coll_proper coll_spec yfix yfix_spec).
   - eapply prv_mono; [exact IZFm_IZFe|exact H].
 Qed.
 
