@@ -37,6 +37,8 @@ theories/Examples/NatModel.v
 theories/Examples/PCANames.v
 theories/Comparison/FrameRec.v
 theories/Comparison/McCarty.v
+theories/Comparison/KAM.v
+theories/Comparison/Krivine.v
 theories/Memoization/CompSys.v
 theories/Memoization/MemSys.v
 theories/Memoization/MemChoice.v
