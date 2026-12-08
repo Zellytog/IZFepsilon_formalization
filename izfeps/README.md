@@ -20,6 +20,19 @@ Requires Rocq ≥ 9.2 (for the `Abbreviation` command) and the Rocq Stdlib.
 make
 ```
 
+`make doc` generates the HTML documentation of the statements (proofs
+hidden) in `html/`, with `rocq doc`.
+
+## Documentation
+
+The documentation of the `main` branch is built by GitHub Actions
+(`.github/workflows/doc.yml`, which also checks that everything compiles)
+and published at
+<https://zellytog.github.io/IZFepsilon_formalization/toc.html>.
+Each file `theories/Dir/File.v` has a page `IZFe.Dir.File.html`, and each
+result an anchor with its name, e.g.
+[`IZFe.Sec4_Realizability.Realize.html#thm26`](https://zellytog.github.io/IZFepsilon_formalization/IZFe.Sec4_Realizability.Realize.html#thm26).
+
 ## Layout
 
 All files live under the logical prefix `IZFe` (`-Q theories IZFe` in `_RocqProject`).
